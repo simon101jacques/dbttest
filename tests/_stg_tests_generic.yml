@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_pelmorex_weather__POINT_CLIMATOLOGY_DAY
+    columns:
+      - name: CITY_NAME
+        data_tests:
+          - not_null 
+          - accepted_values:
+              arguments:  
+                values:    
+                  - sao_paulo
+                  - sydney
+                  - tokyo
+                  - houston
+                  - mexico_city
+                  - new_york
+                  - calgary
+                  - cape town
+                  - paris
+                  - los_angeles
+  - name: fct_quickfact
+    columns:
+      - name: CITY_NAME
+        data_tests:
+          - not_null 

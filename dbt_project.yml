@@ -1,0 +1,17 @@
+name: 'dbttest'
+version: '1.0.0'
+config-version: 2
+
+# This tells dbt to look in your "models" folder
+model-paths: ["models"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+
+models:
+  dbttest:
+    # This configures your staging models to be built as views by default
+    staging:
+      +materialized: view
+    # This configures your marts to be built as tables
+    marts:
+      +materialized: table

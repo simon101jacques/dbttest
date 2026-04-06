@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: pelmorex_weather
+    database: GLOBAL_WEATHER__CLIMATE_DATA_BY_PELMOREX_WEATHER_SOURCE
+    schema: PWS_BI_SAMPLE
+    description: Global weather and climate data by Pelmorex Weather Source
+    tables:
+      - name: POINT_HISTORY_DAY
+        description: Daily historical weather observations by city
+        columns:
+        - name: city_name
+          data_tests:
+            - not_null 
+      - name: POINT_FORECAST_DAY
+        description: Daily weather forecasts by city
+      - name: POINT_CLIMATOLOGY_DAY
+        description: Long-term daily climatological averages and standard deviations by city
